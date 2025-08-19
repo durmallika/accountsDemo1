@@ -1,11 +1,13 @@
 
 Create project & create model folder 
 
-1. ng new accountsDemo1 --no-standalone --no-ssr --routing --style=css
+1. ng new accountsDemo1 --no-standalone --no-ssr --routing --style=css     ( to create ur new project)
 
-Cd accountsDemo1
+Cd accountsDemo1   (to get inside ur project)
 
-code .
+code .  (to open ur project inside vsCode app from 'Project’s root directory- terminal)
+
+ng serve  (to run project on browser/ui)
 
 ……
 Create project first & then inside vs code terminal/command line- create model folder 
