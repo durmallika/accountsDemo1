@@ -1,0 +1,240 @@
+
+Create project & create model folder 
+
+1. ng new accountsDemo1 --no-standalone --no-ssr --routing --style=css
+
+Cd accountsDemo1
+
+code .
+
+……
+Create project first & then inside vs code terminal/command line- create model folder 
+
+Class,,,
+ng generate class model/accountsDemo1 --type=model
+
+(Or interface,,,,,
+
+ng generate interface model/accountsDemo1 --type=model    )
+
+……………..^^^^^^^^^^^^^^^^^^^^^^^^^^^.............
+
+￼
+
+App 
+Model
+Src/app/model/ accounts-demo1.model.ts
+
+App
+
+Accounts-demo1.model.ts
+
+App.component.css
+
+App.component.html
+
+App.component.ts
+
+App.module.ts
+……..……………..^^^^^^^^^^^^^^^^^^^^^^^^^^^.............
+
+
+Project’s files & code on them :::::::::::::::::::
+
+Accounts-demo1.model.ts
+
+export class AccountsDemo1 {
+
+    public  acNo:number;
+    public  actype:string;
+    public  balance:number;
+    public  description:string;
+
+    public constructor(acNo:number , actype:string, balance:number ,  description:string) {
+         this.acNo=acNo;
+         this.actype=actype;
+         this.balance=balance;
+         this.description=description;
+    }
+
+
+}
+
+
+………………………..^^^^^^^^^^^^^^^^^^^^^^^^^^^.............
+
+
+App.component.css
+
+
+.rocket {
+    color:brown;
+    font-weight: bold;
+    font-size: 30px;  
+  }
+
+…………………..^^^^^^^^^^^^^^^^^^^^^^^^^^^.............
+
+App.component.html
+
+<header style="background-color:#545b62;height: 30px;">
+</header>
+
+<div class="container">
+   <h1>HEY! LEARNING ANGULAR!!!</h1>
+   <img style="height:60px ;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsbZSGE-MbW_tZeyRtktbQFtuLG8vr2-ED6w&usqp=CAU"/>
+
+<hr/>
+ <div class="form-group">
+       <label><b>A/C Number </b></label>
+       <input type="text" [(ngModel)]="acNo" name="acNo" class="form-control" style="width: 50%;"/>
+ </div>
+
+ <div class="form-group">
+  <label><b>A/C Type </b></label>
+  <input type="text" [(ngModel)]="actype" name="actype" class="form-control" style="width: 50%;"/>
+</div>
+
+<div class="form-group">
+  <label><b>Balance </b></label>
+  <input type="text" [(ngModel)]="balance" name="balance" class="form-control" style="width: 50%;"/>
+</div>
+
+<div class="form-group">
+  <label><b>Description </b></label>
+  <input type="text" [(ngModel)]="description" name="description" class="form-control" style="width: 50%;"/>
+</div>
+
+ <div class="form-group">
+  <button type="button" (click)="createAccount();"  class="btn btn-primary">CREATE ACCOUNT</button>
+</div>
+<hr/>
+
+<h2>Account Data</h2>            
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>SNO</th>
+      <th>A/C Number</th>
+      <th>Account Type</th>
+      <th>Balance</th>
+      <th>description</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+   
+    <tr *ngFor="let account of accounts;let wowo = index">
+      <td>{{wowo+1}}</td>
+      <td>{{account.acNo}}</td>
+      <td>{{account.actype}}</td>
+      <td>{{account.balance}}</td>
+      <td>{{account.description}}</td>
+      <td>
+        <button type="button" (click)="cdelete(account);" class="btn btn-danger">DELETE</button>
+
+      </td>
+    </tr>
+    
+  </tbody>
+</table>
+
+</div>
+
+<router-outlet></router-outlet>
+
+………..……………..^^^^^^^^^^^^^^^^^^^^^^^^^^^.............
+
+
+App.component.ts
+
+
+import { Component, OnInit } from '@angular/core';
+import { AccountsDemo1 } from './model/accounts-demo1.model';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.css'
+})
+export class AppComponent implements OnInit{
+  title = 'accountsDemo1';
+
+acNo:number=0;
+  actype:string="";
+  balance:number=0;
+  description:string="";
+  //Creating ArrayList =new ArrayList<>()
+  public accounts:AccountsDemo1[]=[];  
+
+  public constructor(){
+
+  }
+
+  ngOnInit(): void {
+     let ac1:AccountsDemo1=new AccountsDemo1(939393939,"Current",234324,"This new account");
+     let ac2:AccountsDemo1=new AccountsDemo1(324324324,"Saving",1000,"This new account1");
+     let ac3:AccountsDemo1=new AccountsDemo1(543544,"Checking",29292,"This new account2");
+     let ac4:AccountsDemo1=new AccountsDemo1(9879789,"Family",2000,"This new account3");
+     let ac5:AccountsDemo1=new AccountsDemo1(10000,"Not Okay",3000,"This old account3");
+     this.accounts.push(ac1); //[0]
+     this.accounts.push(ac2); //[1]
+     this.accounts.push(ac3); //[2]
+     this.accounts.push(ac4); //[3]
+     this.accounts.push(ac5);
+     
+  }
+
+  public createAccount():void {
+    console.log("Ahahahah");
+    let ac:AccountsDemo1=new AccountsDemo1(this.acNo,this.actype,this.balance,this.description);
+    this.accounts.push(ac);
+    this.acNo=0;
+    this.actype="";
+    this.balance=0;
+    this.description="";
+  }
+
+  public cdelete(account:AccountsDemo1):void {
+    console.log(account); 
+    this.accounts=this.accounts.filter(ac=>ac.acNo!=account.acNo);
+  }
+
+}
+
+……….……………..^^^^^^^^^^^^^^^^^^^^^^^^^^^.............
+
+
+App.module.ts
+
+
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+
+import { FormsModule } from '@angular/forms';
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    FormsModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+
+………………………..^^^^^^^^^^^^^^^^^^^^^^^^^^^.............
+
+
+
+
+
+
+
